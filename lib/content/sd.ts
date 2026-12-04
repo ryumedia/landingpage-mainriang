@@ -86,7 +86,7 @@ export const sd: SchoolContent = {
         title: "Siswa Baru",
         description: "[ISI] Daftarkan putra-putri Anda sebagai siswa baru Main Riang Pendidikan Dasar.",
         icon: "UserPlus",
-        url: "[ISI-URL-SISWA-BARU-SD]"
+        url: "https://mainriang.app/siswa-baru"
       },
       {
         title: "Trial Class",
