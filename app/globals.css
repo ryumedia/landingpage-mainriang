@@ -1,16 +1,44 @@
 @import "tailwindcss";
 
+/* Mapping token Tailwind -> CSS variable tema (diisi per halaman). */
+@theme inline {
+  --color-theme: var(--theme-primary);
+  --color-theme-dark: var(--theme-primary-dark);
+  --color-theme-soft: var(--theme-primary-soft);
+  --color-accent: var(--theme-accent);
+  --color-accent-soft: var(--theme-accent-soft);
+  --color-accent-text: var(--theme-accent-text);
+  --color-eyebrow: var(--theme-eyebrow);
+  --color-ink: var(--theme-ink);
+  --color-muted: var(--theme-muted);
+  --color-page: var(--theme-page);
+  --color-cream: var(--theme-cream);
+  --color-line: var(--theme-line);
+}
+
+/* Nilai default (dipakai bila halaman tidak memasang tema). */
 :root {
-  --cream: #fffaf1;
-  --paper: #ffffff;
-  --ink: #28433b;
-  --muted: #65746f;
-  --green: #702fa0;
-  --green-dark: #53217a;
-  --mint: #f1e6fa;
-  --yellow: #ff9302;
-  --peach: #ffd9a8;
-  --line: #e7e5dc;
+  --theme-primary: #702fa0;
+  --theme-primary-dark: #53217a;
+  --theme-primary-soft: #f1e6fa;
+  --theme-accent: #ff9302;
+  --theme-accent-soft: #ffd9a8;
+  --theme-accent-text: #28433b;
+  --theme-eyebrow: #702fa0;
+  --theme-ink: #28433b;
+  --theme-muted: #65746f;
+  --theme-page: #fffaf1;
+  --theme-cream: #fffaf1;
+  --theme-line: #e7e5dc;
+}
+
+/*
+ * Scope tema per halaman. Ditulis tanpa @layer agar menang atas nilai
+ * default yang dideklarasikan Tailwind di dalam @layer theme.
+ */
+.theme-scope {
+  background: var(--theme-page);
+  color: var(--theme-ink);
 }
 
 html {
@@ -19,8 +47,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--theme-page);
+  color: var(--theme-ink);
   font-family: var(--font-quicksand), "Quicksand", Arial, Helvetica, sans-serif;
 }
 
@@ -29,8 +57,8 @@ body {
 }
 
 ::selection {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--theme-accent);
+  color: var(--theme-ink);
 }
 
 section[id] {
@@ -44,15 +72,15 @@ section[id] {
 
 .soft-grid {
   background-image:
-    linear-gradient(rgba(112,47,160,.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(112,47,160,.045) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--theme-primary) 4.5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--theme-primary) 4.5%, transparent) 1px, transparent 1px);
   background-size: 34px 34px;
 }
 
 .islamic-pattern {
   background-image:
-    radial-gradient(circle at 25% 25%, rgba(112,47,160,.09) 0 2px, transparent 3px),
-    radial-gradient(circle at 75% 75%, rgba(255,147,2,.13) 0 2px, transparent 3px);
+    radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--theme-primary) 9%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 75%, color-mix(in srgb, var(--theme-accent) 13%, transparent) 0 2px, transparent 3px);
   background-size: 28px 28px;
 }
 
@@ -60,8 +88,13 @@ section[id] {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 25% 20%, rgba(255,255,255,.8), transparent 28%),
-    linear-gradient(135deg, #efe2fa, #ffe4b8 55%, #ffd9a8);
+    radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.8), transparent 28%),
+    linear-gradient(
+      135deg,
+      var(--theme-primary-soft),
+      var(--theme-accent-soft) 55%,
+      var(--theme-accent-soft)
+    );
 }
 
 .placeholder-image::after {
@@ -70,23 +103,33 @@ section[id] {
   inset: auto -15% -35% -15%;
   height: 60%;
   border-radius: 50% 50% 0 0;
-  background: rgba(255,255,255,.45);
+  background: rgba(255, 255, 255, 0.45);
 }
 
 .reveal {
-  animation: reveal .7s ease both;
+  animation: reveal 0.7s ease both;
 }
 
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,0 +1,12 @@
+{
+  // Linter CSS bawaan VS Code tidak mengenal sintaks Tailwind v4
+  // (@theme, @variant, @apply, @screen) sehingga muncul
+  // "Unknown at rule @theme". Tailwind sendiri yang memproses file ini,
+  // jadi validasi CSS bawaan dimatikan untuk workspace ini.
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore",
+  "files.associations": {
+    "*.css": "tailwindcss"
+  }
+}
